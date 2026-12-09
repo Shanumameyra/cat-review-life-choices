@@ -47,6 +47,56 @@
   kriteria juri 1–5, blind rounds 3x, hadiah top-10, final heat top-500
   dev board).
 
+## Check (kit CLI, dari direktori kit, 9 Des ~11:02 WIB)
+- 13 passed, 1 failed, 5 skipped, 5 checked at submission
+- thinking_reproduces: 65,3% (64/98 baris; 64 authored, 0 pasted;
+  main.py 15 authored lines) — di atas ambang 30%. Lebih rendah dari
+  batch56 (94,1%) karena bundle ikut memuat sesi sibling
+  superbot-heist-warmup (29685b71, laporan blokir) yang menyebut folder
+  batch57 — bukan kode reuse; 0 baris dari entry lain/download.
+- thinking_revised: pass (2 pesan write/edit)
+- thinking_turns: 55 (>= 5), thinking_in_window: pass (140 timestamp
+  antara opensAt dan receipt), thinking_own_work: pass (64/98 tulisan
+  sendiri; 0 dari entry lain/download)
+- transcripts_present / transcripts_recorded / thinking_wellformed /
+  transcripts_run_record: pass (handed-off prompt, MCP none, parent
+  chat lengkap)
+- FAIL hanya `thinking_priced`: 0 usage rows — WAJAR untuk subagent;
+  usage row Muse ditulis setelah run builder selesai; FINISHER yang
+  melampirkan via --muse-usage lalu re-bundle + re-check + submit.
+- At-submission (dicek situs saat submit): repo_public (PUBLIC),
+  repo_owner (.makefun/owner.json sudah di-commit, wallet
+  8QhbYm7kNGpZ2FsrtVL1unDtK2KE7pcKcfXRfnZKu4jr), repo_created_after_open
+  (repo dibuat 03:56:59Z, setelah opensAt 00:45:00Z), commit_in_repo
+  (c6e5597 sudah push, ls-remote cocok), duplicate_snapshot (karya
+  sendiri).
+
+## Bundle
+- Bundle nyata: transcripts.tar.gz 295.903 byte,
+  sha256 0d76c7d9a5f14010ab674f8c310c0d2e0cf04617e9ec6ea07895cf6eb4c09709
+- Bundle flags: --mcp none --provider meta --model muse-spark-1.3
+  --effort default --parent-session <trim batch57>
+- Dry-run lolos (3 session files; parent-session slice 271.254 byte
+  dari trim 75.335.916 byte < cap 128 MiB, max seq 34224; 0 prompt user
+  baru sejak trim batch56 — last user msg seq 34081 "KEMARIN"
+  8 Des 05:10 UTC).
+- Rantai diverifikasi via muse.db nearest-first: builder 97a0dc7e ->
+  koordinator 89e6ba2a -> root 6c7641a4.
+- Peringatan bundle (bukan gagal): sesi koordinator "left out" karena
+  turn chat utama yang memulainya dinilai mulai 05:10:59Z (sebelum
+  buka) — pola sama seperti batch56; check tetap PASS
+  thinking_in_window (semua 140 timestamp di dalam jendela) dan sesi
+  koordinator tetap tercatat di bundle (30 baris, cut ke turn yang
+  memulai builder). Peringatan usage rows 0 = urusan finisher
+  (thinking_priced). Peringatan "read sources" soal sesi lain yang
+  menulis file di folder batch55/56: hanya dibaca sebagai referensi
+  struktur, TIDAK ada file yang disalin/dipakai; semua file entry ini
+  ditulis fresh.
+- Catatan keamanan: TIDAK ada execution-risk check yang terpicu pada
+  langkah apa pun; tidak ada langkah yang dipaksakan. Saran
+  re-download kit di output check DIABAIKAN sesuai instruksi tugas
+  (kit ini sudah punya flag --muse-usage).
+
 ## Akun
 - @rapid-pika-70, wallet 8QhbYm7kNGpZ2FsrtVL1unDtK2KE7pcKcfXRfnZKu4jr.
 - TIDAK ada `makefun login`, TIDAK ada submit (tugas builder saja).
